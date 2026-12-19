@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sistem Terinfeksi</title>
+<meta name="claude:search" content="Halaman prank layar hitam bergaya terminal hacker yang berpura-pura HP sedang diretas, dengan teks hijau bergulir, progress bar, dan alarm merah. Ketuk layar di akhir untuk membuka pesan bahwa ini hanya prank. Mirip layar hacker di film.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#000;--g:#00ff41;--r:#ff2a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--g);font-family:ui-monospace,Menlo,Consolas,monospace;overflow:hidden}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;z-index:5;text-align:center;padding:24px}
+button{background:var(--g);color:#000;border:0;border-radius:8px;padding:14px 28px;font:bold 16px inherit;font-family:inherit}
+#log{position:absolute;inset:0 0 120px 0;padding:12px;font-size:12px;line-height:1.4;overflow:hidden;white-space:pre-wrap;word-break:break-all}
+#hud{position:absolute;left:0;right:0;bottom:0;height:120px;padding:12px;background:rgba(0,0,0,.85);border-top:1px solid var(--g)}
+#bar{height:14px;border:1px solid var(--g);margin:8px 0}
+#fill{height:100%;width:0;background:var(--g)}
+#warn{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#200;color:var(--r);z-index:4;padding:24px;animation:blink 1s infinite}
+#warn h1{font-size:28px;margin:0 0 12px}
+#end{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#000;color:var(--g);z-index:6;padding:24px}
+#blk{position:fixed;left:0;right:0;top:40%;display:none;text-align:center;color:var(--r);font-weight:bold;font-size:20px;z-index:3;text-shadow:0 0 8px var(--r)}
+@keyframes blink{50%{background:#500}}
+</style>
+</head>
+<body>
+<div id="start"><button id="go">MULAI</button></div>
+<div id="log"></div>
+<div id="hud"><div id="st">MENYUSUP KE SISTEM...</div><div id="bar"><div id="fill"></div></div><div id="pc">0%</div></div>
+<div id="blk">🔒 SENTUHAN DIBLOKIR</div>
+<div id="warn"><h1>⚠ PERINGATAN ⚠</h1><p>HP SEDANG DI-HACK!</p><p>Mengunduh data pribadi...</p></div>
+<div id="end"><h1>😄 HIHUUU!</h1><p>HP kamu aman kok.<br>Ini cuma halaman HTML.</p><button onclick="location.reload()">Ulangi</button></div>
+<script>
+const lines=["root@phone:~# nmap -sS 192.168.0.1","Scanning ports... 22 open","bypassing firewall [OK]","injecting payload 0x4F2A...","decrypting keychain...","accessing /sdcard/DCIM","copying contacts.db","reading whatsapp.sqlite","uploading to 185.23.77.4","cracking password hash","root access GRANTED"];
+const log=document.getElementById("log"),fill=document.getElementById("fill"),pc=document.getElementById("pc"),st=document.getElementById("st");
+const hex=()=>Array.from({length:6},()=>Math.random().toString(16).slice(2,10)).join(" ");
+let p=0,t;
+function tick(){
+  log.textContent+=(Math.random()<.4?lines[Math.floor(Math.random()*lines.length)]:hex())+"\n";
+  if(log.textContent.length>6000)log.textContent=log.textContent.slice(-4000);
+  p=Math.min(100,p+Math.random()*1.2);
+  fill.style.width=p+"%";pc.textContent=Math.floor(p)+"%";
+  if(p>60)st.textContent="MENGUNDUH DATA PRIBADI...";
+  if(p>=100){clearInterval(t);st.textContent="SELESAI";document.getElementById("warn").style.display="flex";if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}
+}
+let bt;
+function blocked(){if(!t||p>=100)return;const b=document.getElementById("blk");b.style.display="block";if(navigator.vibrate)navigator.vibrate(80);clearTimeout(bt);bt=setTimeout(()=>{b.style.display="none"},700);}
+document.addEventListener("touchstart",blocked,{passive:true});
+document.getElementById("go").onclick=()=>{try{document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}document.getElementById("start").style.display="none";t=setInterval(tick,70);};
+document.getElementById("warn").onclick=()=>{document.getElementById("warn").style.display="none";document.getElementById("end").style.display="flex";};
+</script>
+</body>
+</html>
